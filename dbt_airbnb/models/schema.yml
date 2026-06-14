@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: silver_hosts
+    description: "Cleaned hosts table."
+    columns:
+      - name: host_id
+        description: "Unique host identifier."
+        tests:
+          - not_null
+          - unique
+
+      - name: host_name
+        description: "Host name."
+
+      - name: is_superhost
+        description: "Boolean flag indicating whether the host is a superhost."
+
+  - name: silver_listings
+    description: "Cleaned listings table."
+    columns:
+      - name: listing_id
+        description: "Unique listing identifier."
+        tests:
+          - not_null
+          - unique
+
+      - name: host_id
+        description: "Host identifier linked to silver_hosts."
+        tests:
+          - not_null
+
+      - name: room_type
+        description: "Type of Airbnb room."
+        tests:
+          - not_null
+
+      - name: price
+        description: "Listing price as numeric value."
+        tests:
+          - not_null
+
+  - name: silver_reviews
+    description: "Cleaned reviews table."
+    columns:
+      - name: listing_id
+        description: "Listing identifier linked to silver_listings."
+        tests:
+          - not_null
+
+      - name: review_date
+        description: "Date of the review."
+        tests:
+          - not_null
+
+      - name: sentiment
+        description: "Review sentiment label."
+        tests:
+          - not_null
+          - accepted_values:
+             arguments:
+                values: ['positive', 'neutral', 'negative', 'unknown']
+
+  - name: silver_full_moon_dates
+    description: "Cleaned full moon dates table."
+    columns:
+      - name: full_moon_date
+        description: "Full moon date."
+        tests:
+          - not_null
+          - unique
